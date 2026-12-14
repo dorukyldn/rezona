@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rezona</title>
+<meta name="claude:search" content="Rezona RF tasarım firmasının iki dilli (Türkçe/İngilizce) tanıtım sitesi. Lacivert ve turkuaz renklerde, kahramanda animasyonlu Smith abağı; hizmetler, dört adımlı tasarım süreci, RF PCB portföyü, açık PDK RFIC çalışmaları ve iletişim bölümleri var. Kurumsal mühendislik firması açılış sayfası.">
+<meta name="description" content="Rezona: yapay zeka destekli RF tasarım, benzetim, doğrulama ve ön uygunluk. Şartnameden üretim dosyasına RF donanım.">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Rezona · Perfectly matched RF.">
+<meta property="og:description" content="AI-driven RF design · simulation · verification · pre-compliance">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#0c2a5c;--navy2:#081d42;--teal:#00a99d;--teal2:#33c4b8;
+--bg:light-dark(#ffffff,#07142c);--ink:light-dark(#0e1b33,#e6ecf5);--mut:light-dark(#4a5875,#9fb0cc);
+--pan:light-dark(#eef3fa,#0d1f40);--line:light-dark(#d5deeb,#1d3360);--card:light-dark(#ffffff,#0b1b38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:20px}
+p{margin:0}
+html[data-lang=tr] [lang=en],html[data-lang=en] [lang=tr]{display:none!important}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:62ch;font-size:17.5px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--navy2);color:#fff;padding-inline:max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 23px "Space Grotesk",sans-serif}
+.brand svg{width:38px;height:38px}
+nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--teal2)}
+.lang{display:flex;border:1px solid #ffffff40;border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;font:600 13px Inter,sans-serif;color:#cfe0f5;min-height:20px}
+.lang button[aria-pressed=true]{background:var(--teal);color:#fff}
+.lang button:focus-visible,.btn:focus-visible{outline:2px solid var(--teal2);outline-offset:2px}
+@media(max-width:860px){nav{display:none}.lang{margin-left:auto}}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 40%,#123a7a 0%,var(--navy) 45%,var(--navy2) 100%);color:#fff;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(600px,76vh)}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.02}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);color:#c4d4ec;margin:18px 0 10px;max-width:40ch}
+.hero .svc{color:#8fe3da;font-weight:500;font-size:15px;margin-bottom:30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15.5px}
+.btn.p{background:var(--teal);color:#fff}.btn.p:hover{background:#00968b}
+.btn.s{border:1.5px solid #ffffff55;color:#fff}.btn.s:hover{border-color:#fff}
+#smith{width:100%;max-width:560px;justify-self:center;aspect-ratio:1;overflow:visible}
+#smith .g{fill:none;stroke:#9db7e0;stroke-opacity:.32;stroke-width:1.2}
+#smith .rim{fill:none;stroke:#e9f0fb;stroke-width:9}
+#smith .tr{fill:none;stroke:var(--teal2);stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);animation:draw 3.6s .4s cubic-bezier(.5,0,.2,1) forwards}
+#smith .lbl{font:500 15px Inter,sans-serif;fill:#c4d4ec}
+#smith .dot{fill:var(--teal2);opacity:0;animation:pop .5s 3.9s forwards}
+#smith .halo{fill:none;stroke:var(--teal2);stroke-width:2;opacity:0;transform-origin:center;transform-box:fill-box;animation:ring 2.4s 4.2s ease-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(4)}}
+@media(prefers-reduced-motion:reduce){#smith .tr{animation:none;stroke-dashoffset:0}#smith .dot{animation:none;opacity:1}#smith .halo{animation:none}html{scroll-behavior:auto}}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr;padding-top:8px}#smith{max-width:380px;grid-row:1}}
+
+/* figures */
+.figs{background:var(--navy2);color:#fff;padding-block:28px;border-top:1px solid #ffffff18}
+.figs .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.figs b{display:block;white-space:nowrap;font:700 clamp(22px,2.6vw,36px)/1.1 "Space Grotesk",sans-serif;color:var(--teal2)}
+.figs span{font-size:14.5px;color:#b9c9e2}
+@media(max-width:700px){.figs .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:18px;overflow:hidden;margin-top:40px}
+.svcs div{background:var(--card);padding:28px 24px}
+.svcs svg{width:46px;height:46px;margin-bottom:18px;color:var(--teal)}
+.svcs h3{margin-bottom:10px}
+.svcs p{color:var(--mut);font-size:15.5px}
+@media(max-width:980px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svcs{grid-template-columns:1fr}}
+
+/* process */
+.proc{background:var(--pan)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px;position:relative}
+.steps:before{content:"";position:absolute;left:24px;right:24px;top:23px;height:2px;background:linear-gradient(90deg,var(--teal),var(--navy))}
+.steps div{position:relative}
+.steps i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--teal);color:#fff;font:700 19px "Space Grotesk",sans-serif;font-style:normal;margin-bottom:18px;box-shadow:0 0 0 6px var(--pan)}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--mut);font-size:15.5px}
+.gate{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px}
+.gate>span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14.5px}
+.gate>span b{color:var(--teal)}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}.steps:before{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* portfolio */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.note{font-size:13.5px;color:var(--mut)}
+.feat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;margin-top:40px;background:var(--navy);color:#fff;border-radius:20px;overflow:hidden}
+.feat img{width:100%;height:100%;object-fit:cover;background:#fff}
+.feat .tx{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.feat .tx p{color:#c4d4ec}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.kv b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--teal2)}
+.kv span{font-size:13.5px;color:#b9c9e2}
+@media(max-width:820px){.feat{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .im{aspect-ratio:16/10;background:#f4f7fb;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .im img{transform:scale(1.04)}
+.card .bd{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font-size:13px;font-weight:600;color:var(--teal)}
+.card p{color:var(--mut);font-size:15px}
+.card .m{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.card .m span{font-size:13px;background:var(--pan);border-radius:8px;padding:4px 9px;font-weight:500}
+.st{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.st:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.st.w:before{background:#f2a33a}
+.card:last-child:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
+.card:last-child:nth-child(3n+1) .im{aspect-ratio:16/9}
+@media(max-width:980px){.card:last-child:nth-child(3n+1){grid-column:auto;display:flex}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+
+/* rfic */
+.rfic{background:var(--navy2);color:#fff}
+.rfic .lead{color:#b9c9e2}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.chip{background:#0f2b5e;border:1px solid #ffffff1c;border-radius:18px;overflow:hidden}
+.chip .im{aspect-ratio:4/3;background:#fff;overflow:hidden}
+.chip .im img{width:100%;height:100%;object-fit:cover}
+.chip .bd{padding:20px}
+.chip h3{margin:6px 0 8px}
+.chip p{color:#b9c9e2;font-size:15px}
+.chip .tag{color:var(--teal2)}
+@media(max-width:900px){.chips{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.chips{grid-template-columns:1fr}}
+
+/* tools */
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.tl{display:flex;flex-direction:column;gap:12px}
+.tl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl b{font-family:"Space Grotesk",sans-serif;font-size:17px}
+.tl span{color:var(--mut);font-size:15.5px}
+@media(max-width:820px){.tools{grid-template-columns:1fr}.tl div{grid-template-columns:1fr;gap:2px}}
+
+/* contact */
+.cta{background:linear-gradient(135deg,var(--teal) 0%,#008b81 100%);color:#fff}
+.cta .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.cta h2{font-size:clamp(32px,4.4vw,50px)}
+.cta p{color:#e3fbf8;font-size:17.5px;max-width:52ch}
+.cbox{background:#ffffff;color:#0e1b33;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.cbox a{display:flex;flex-direction:column;text-decoration:none;padding:10px 0;border-bottom:1px solid #dbe4ef}
+.cbox a:last-child{border:0}
+.cbox small{color:#4a5875;font-size:13.5px}
+.cbox strong{font-size:17px;overflow-wrap:anywhere}
+.cbox a:hover strong{color:var(--teal)}
+@media(max-width:820px){.cta .in{grid-template-columns:1fr}}
+
+footer{background:var(--navy2);color:#9fb0cc;padding:28px max(5vw,16px);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer .brand{color:#fff;font-size:19px}footer .brand svg{width:30px;height:30px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="7"/>
+  <g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6">
+   <circle cx="70" cy="50" r="22"/><circle cx="60" cy="50" r="32"/><line x1="5" y1="50" x2="92" y2="50"/>
+   <path d="M92 50A45 45 0 0 0 50 8"/><path d="M92 50A45 45 0 0 1 50 92"/>
+  </g>
+  <path d="M33 78V24h18a15 15 0 0 1 0 30H33M49 54l16 24" fill="none" stroke="#00a99d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="50" r="5" fill="#00a99d"/>
+ </symbol>
+</svg>
+
+<header>
+ <div class="in">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Rezona</a>
+  <nav>
+   <a href="#hizmetler"><span lang="tr">Hizmetler</span><span lang="en">Services</span></a>
+   <a href="#surec"><span lang="tr">Süreç</span><span lang="en">Process</span></a>
+   <a href="#portfoy"><span lang="tr">Portföy</span><span lang="en">Portfolio</span></a>
+   <a href="#rfic">RFIC</a>
+   <a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Dil / Language">
+   <button id="l-tr" type="button" aria-pressed="true">TR</button>
+   <button id="l-en" type="button" aria-pressed="false">EN</button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero band">
+ <div class="in">
+  <div>
+   <h1>Perfectly matched RF.</h1>
+   <p class="sub"><span lang="tr">Şartnameden üretim dosyasına RF donanım. Her kart, sahaya çıkmadan önce benzetimle doğrulanır.</span><span lang="en">RF hardware from a one-page specification to production files. Every board is verified in simulation before it ships.</span></p>
+   <p class="svc"><span lang="tr">Yapay zeka destekli RF tasarım · benzetim · doğrulama · ön uygunluk</span><span lang="en">AI-driven RF design · simulation · verification · pre-compliance</span></p>
+   <div class="btns">
+    <a class="btn p" href="#portfoy"><span lang="tr">Portföyü incele</span><span lang="en">See the portfolio</span></a>
+    <a class="btn s" href="#iletisim"><span lang="tr">Proje konuşalım</span><span lang="en">Talk about a project</span></a>
+   </div>
+  </div>
+  <svg id="smith" viewBox="-260 -260 520 520" role="img" aria-label="Smith abağında empedans eğrisinin merkeze, yani 50 Ω eşleşmeye ilerlemesi">
+   <g id="sg" class="g"></g>
+   <circle class="rim" r="230"/>
+   <path id="trace" class="tr"/>
+   <circle class="halo" r="7"/>
+   <circle class="dot" r="9"/>
+   <text class="lbl" x="16" y="-14">Γ = 0 · 50 Ω</text>
+   <text class="lbl" id="startl" x="0" y="0">S11</text>
+  </svg>
+ </div>
+</section>
+
+<section class="figs" aria-label="Özet">
+ <div class="in">
+  <div><b>8</b><span lang="tr">RF kart tasarımı, 2026</span><span lang="en">RF board designs in 2026</span></div>
+  <div><b>30 MHz–165 GHz</b><span lang="tr">tasarlanan frekans aralığı</span><span lang="en">frequency range covered</span></div>
+  <div><b>0 / 0</b><span lang="tr">her teslimde ERC / DRC hatası</span><span lang="en">ERC / DRC errors at every release</span></div>
+  <div><b>3</b><span lang="tr">açık PDK üzerinde RFIC</span><span lang="en">RFICs on an open PDK</span></div>
+ </div>
+</section>
+
+<section class="band" id="hizmetler">
+ <div class="in">
+  <h2><span lang="tr">Fikirden sipariş edilebilir karta</span><span lang="en">From an idea to a board you can order</span></h2>
+  <p class="lead"><span lang="tr">Gereksinimden mimariye, kaskad bütçesinden şematik ve layout'a, oradan tam üretim paketine kadar tek bir akış. Yapay zeka tekrar eden işi hızlandırır; mühendislik kararları kayıt altında kalır.</span><span lang="en">Requirements, architecture, cascade budget, schematic, layout and the full production package in one flow. AI speeds up the repetitive work; every engineering decision stays on record.</span></p>
+  <div class="svcs">
+   <div>
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 24h10l4-6 6 12 4-6h12"/><circle cx="14" cy="16" r="1.5" fill="currentColor"/></svg>
+    <h3><span lang="tr">RF PCB tasarımı</span><span lang="en">RF PCB design</span></h3>
+    <p><span lang="tr">Güç yükselteci, LNA, bölücü, filtre bankası ve alıcı ön uç kartları. Stackup, empedans kontrolü, ekranlama ve termal yerleşim.</span><span lang="en">Power amplifiers, LNAs, dividers, filter banks and receiver front ends. Stackup, impedance control, shielding and thermal layout.</span></p>
+   </div>
+   <div>
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="24" cy="24" r="17"/><circle cx="30" cy="24" r="11"/><path d="M7 24h34"/><path d="M41 24A17 17 0 0 0 24 7"/></svg>
+    <h3><span lang="tr">Benzetim ve EM doğrulama</span><span lang="en">Simulation and EM verification</span></h3>
+    <p><span lang="tr">Devre benzetimi, harmonik denge, filtre/bölücü/geçişlerin tam dalga EM analizi ve geniş bantta kararlılık. Gerçek bakır üzerinden kontrol.</span><span lang="en">Circuit simulation, harmonic balance, full-wave EM of filters, dividers and transitions, and wideband stability, checked on the real copper.</span></p>
+   </div>
+   <div>
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="13" y="13" width="22" height="22" rx="2"/><path d="M18 13V6M24 13V6M30 13V6M18 42v-7M24 42v-7M30 42v-7M13 18H6M13 24H6M13 30H6M42 18h-7M42 24h-7M42 30h-7"/></svg>
+    <h3><span lang="tr">RFIC / MMIC</span><span lang="en">RFIC / MMIC</span></h3>
+    <p><span lang="tr">SiGe ve GaAs üzerinde PA, anahtar ve zayıflatıcı blokları; layout, DRC/LVS ve EM'li son benzetim.</span><span lang="en">PA, switch and attenuator blocks on SiGe and GaAs; layout, DRC/LVS and post-layout EM simulation.</span></p>
+   </div>
+   <div>
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10"/></svg>
+    <h3><span lang="tr">Ön uygunluk</span><span lang="en">Pre-compliance</span></h3>
+    <p><span lang="tr">Harmonik ve spur bütçesi, kararlılık köşeleri ve tolerans analizi tasarımın erken aşamasında; laboratuvara sürprizsiz gidilir.</span><span lang="en">Harmonic and spur budgets, stability corners and tolerance analysis early in the design, so the lab holds no surprises.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band proc" id="surec">
+ <div class="in">
+  <h2><span lang="tr">Her tasarım aynı kapılı akıştan geçer</span><span lang="en">Every design passes the same gated flow</span></h2>
+  <p class="lead"><span lang="tr">Her aşama bir onay PDF'i ile kapanır; mimari, şematik, layout ve üretim dosyaları ayrı ayrı onaylanır.</span><span lang="en">Each phase ends with an approval PDF, so architecture, schematic, layout and production files are signed off separately.</span></p>
+  <div class="steps">
+   <div><i>1</i><h3><span lang="tr">Tanımla</span><span lang="en">Define</span></h3><p><span lang="tr">Gereksinim tablosu, açık sorular, mimari seçenekleri ve kaskad ya da kayıp bütçesi, şematikten önce netleşir.</span><span lang="en">Requirements table, open questions, architecture options and a cascade or loss budget agreed before any schematic.</span></p></div>
+   <div><i>2</i><h3><span lang="tr">Benzet</span><span lang="en">Simulate</span></h3><p><span lang="tr">Devre benzetimi, filtre, bölücü ve geçişlerin tam dalga EM analizi, kararlılık ve tolerans köşeleri.</span><span lang="en">Circuit simulation, full-wave EM of filters, dividers and transitions, stability and tolerance corners.</span></p></div>
+   <div><i>3</i><h3><span lang="tr">İnşa et</span><span lang="en">Build</span></h3><p><span lang="tr">Script ile üretilen şematik ve layout, doğrulanmış footprint'ler, stackup ve empedans notları, kutu ile 3B kontrol.</span><span lang="en">Script-generated schematic and layout, verified footprints, stackup and impedance notes, 3D check with the enclosure.</span></p></div>
+   <div><i>4</i><h3><span lang="tr">Teslim et</span><span lang="en">Release</span></h3><p><span lang="tr">Gerber X2, delik, BOM, dizgi dosyası, STEP ve üretim/montaj çizimi tek pakette.</span><span lang="en">Gerber X2, drill, BOM, pick-and-place, STEP and a fab/assembly drawing in one package.</span></p></div>
+  </div>
+  <div class="gate">
+   <span><b>ERC 0</b></span><span><b>DRC 0</b></span><span><b>0</b> <span lang="tr">yönlendirilmemiş net</span><span lang="en">unrouted nets</span></span><span><span lang="tr">Şematik ↔ kart <b>%100</b></span><span lang="en">Schematic ↔ board <b>100%</b></span></span><span><span lang="tr">Aşama başına onay PDF'i</span><span lang="en">Approval PDF per phase</span></span>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="portfoy">
+ <div class="in">
+  <div class="top">
+   <div>
+    <h2><span lang="tr">Portföy</span><span lang="en">Portfolio</span></h2>
+    <p class="lead"><span lang="tr">2026'da tamamlanan ya da layout aşamasındaki RF kart tasarımları.</span><span lang="en">RF board designs completed or in layout during 2026.</span></p>
+   </div>
+   <p class="note"><span lang="tr">Aksi belirtilmedikçe değerler benzetimdir; ölçümler ilk numunelerle gelecek.</span><span lang="en">Figures are simulation unless stated; bench data follows first articles.</span></p>
+  </div>
+
+  <article class="feat">
+   <img src="img/pcb-xpa3.webp" alt="XPA3 üç X-bant GaN PA kartının 3B görünümü" >
+   <div class="tx">
+    <span class="tag" style="color:#8fe3da">X-band · GaN PA</span>
+    <h3 style="font-size:clamp(24px,2.6vw,32px)"><span lang="tr">XPA3: aynı transistör, üç topoloji</span><span lang="en">XPA3: one transistor, three topologies</span></h3>
+    <p><span lang="tr">9–10 GHz'te balanced, push-pull ve Wilkinson birleştirmeli üç GaN güç yükselteci. Aynı GaN HEMT, bias, RO4350B stackup ve konnektörler; tek değişken topoloji. Üçü de üretim paketine kadar götürüldü.</span><span lang="en">Three 9–10 GHz GaN power amplifiers: balanced, push-pull and Wilkinson. Same GaN HEMT, bias, RO4350B stackup and connectors, so topology is the only variable. All three taken to fab packages.</span></p>
+    <div class="kv">
+     <div><b>&gt; 47 dBm</b><span lang="tr">çıkış gücü, üçünde de</span><span lang="en">output power, all three</span></div>
+     <div><b><span lang="tr">%42</span><span lang="en">42%</span></b><span lang="tr">PAE, Wilkinson</span><span lang="en">PAE, Wilkinson</span></div>
+     <div><b>−19.7 dB</b><span lang="tr">S11, balanced</span><span lang="en">S11, balanced</span></div>
+    </div>
+   </div>
+  </article>
+
+  <div class="grid" id="cards"></div>
+ </div>
+</section>
+
+<section class="band rfic" id="rfic">
+ <div class="in">
+  <h2><span lang="tr">Kartın ötesinde: açık silikonda RFIC</span><span lang="en">Beyond the board: RFIC on open silicon</span></h2>
+  <p class="lead"><span lang="tr">Üçü de 130 nm SiGe BiCMOS açık PDK üzerinde, yalnız açık kaynak EDA araçlarıyla tasarlandı. Değerler benzetimdir.</span><span lang="en">All three on an open 130 nm SiGe BiCMOS PDK with open-source EDA tools only. Simulation results.</span></p>
+  <div class="chips" id="chips"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in tools">
+  <div>
+   <h2><span lang="tr">Araçtan bağımsız akış</span><span lang="en">A tool-agnostic flow</span></h2>
+   <p class="lead"><span lang="tr">Varsayılan akış açık kaynak araçlarla çalışır; müşteri isterse ticari araçlar (ADS, AWR, CST, Altium) aynı adımların yerine geçer.</span><span lang="en">The default flow runs on open-source tools; commercial tools (ADS, AWR, CST, Altium) replace them when a customer requires it.</span></p>
+  </div>
+  <div class="tl">
+   <div><b><span lang="tr">Devre</span><span lang="en">Circuit</span></b><span>ngspice · Xyce · Qucs-S</span></div>
+   <div><b>EM</b><span>openEMS</span></div>
+   <div><b>PCB</b><span>KiCad · Freerouting</span></div>
+   <div><b>IC</b><span>KLayout · Magic · xschem</span></div>
+   <div><b><span lang="tr">Analiz</span><span lang="en">Analysis</span></b><span>Python · scikit-rf · Octave</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band cta" id="iletisim">
+ <div class="in">
+  <div>
+   <h2><span lang="tr">Bir sonraki RF kartınızı konuşalım</span><span lang="en">Let's talk about your next RF board</span></h2>
+   <p><span lang="tr">Tek sayfalık bir şartname yeterli. Gereksinimleri birlikte netleştirir, mimari seçeneklerini ve bir zaman planını önerelim.</span><span lang="en">A one-page specification is enough. We clarify the requirements together and propose architecture options and a schedule.</span></p>
+  </div>
+  <div class="cbox">
+   <a href="mailto:dorukyldn@gmail.com"><small><span lang="tr">E-posta</span><span lang="en">E-mail</span></small><strong>dorukyldn@gmail.com</strong></a>
+   <a href="https://www.linkedin.com/company/rezonai/" target="_blank" rel="noopener"><small>LinkedIn</small><strong>linkedin.com/company/rezonai</strong></a>
+   <a href="https://dorukyldn.github.io" target="_blank" rel="noopener"><small><span lang="tr">Kurucu</span><span lang="en">Founder</span></small><strong>Sabahattin Doruk Yıldön</strong></a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="in">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Rezona</a>
+  <span>Perfectly matched RF. · © 2026 Rezona</span>
+ </div>
+</footer>
+
+<script>
+{
+const B=[
+ {img:'pcb-gas4.webp',tag:'PCB · GNSS',h:['GAS-4: aktif 1×4 GNSS bölücü','GAS-4: active 1×4 GNSS splitter'],
+  p:['Tek anteni dört alıcıya dağıtan 1.1–1.7 GHz aktif bölücü: LNA, iki kademeli Wilkinson ağacı, çıkışlardan anten besleme seçimi ve eFuse koruması.','An active 1.1–1.7 GHz splitter feeding four receivers from one antenna: LNA, two-stage Wilkinson tree, antenna bias from any output and eFuse protection.'],
+  m:[['NF 1.4 dB','NF 1.4 dB'],['Faz dengesi 0.015°','Phase balance 0.015°'],['57 × 54 mm, 4 katman','57 × 54 mm, 4 layers']],s:['Üretim paketi hazır','Fab package ready']},
+ {img:'pcb-hspa24.webp',tag:'PCB · GaN PA',h:['HSPA24: harmonik enjeksiyonlu PA','HSPA24: harmonic-injection PA'],
+  p:['2.4 GHz, 10 W sınıfı GaN güç yükselteci; ana kolun verimini frekans katlayıcılı yardımcı koldan gelen ikinci harmonikle artırır.','A 2.4 GHz, 10 W class GaN amplifier that lifts main-arm efficiency with a second harmonic injected from a doubler arm.'],
+  m:[['40–41 dBm','40–41 dBm'],['Harmonikler ≤ −53 dBc','Harmonics ≤ −53 dBc'],['RO4350B, 120 × 80 mm','RO4350B, 120 × 80 mm']],s:['Üretim dosyaları hazır','Production files ready']},
+ {img:'pcb-wpd2.webp',tag:'PCB · EM',h:['WPD-2: 10–40 GHz Wilkinson','WPD-2: 10–40 GHz Wilkinson'],
+  p:['Dört kademeli, çok geniş bantlı Wilkinson güç bölücü; ince RO3003 üzerinde via çitli topraklı yerleşim.','A four-section ultra-wideband Wilkinson divider with via-fenced grounded layout on thin RO3003.'],
+  m:[['VSWR ≤ 1.58','VSWR ≤ 1.58'],['İzolasyon ≥ 23.3 dB','Isolation ≥ 23.3 dB'],['Kayıp ≤ 1.20 dB','Excess loss ≤ 1.20 dB']],s:['Onay paketi hazır','Approval package ready']},
+ {img:'pcb-rfm3i2o.webp',tag:'PCB · RF',h:['RFM-3I2O: alıcı dağıtım modülü','RFM-3I2O: receive distribution module'],
+  p:['3 GHz\'e kadar 3 giriş / 2 çıkışlı, anahtarlı filtre bankalı ve aktif kazançlı dağıtım kartı; kanallar arası bölmeli ekranlama.','A 3-in / 2-out distribution board up to 3 GHz with switched filter banks, active gain and partitioned shielding.'],
+  m:[['8 anahtarlı BPF','8 switched BPFs'],['14 dB kazanç','14 dB gain'],['210 × 90 mm','210 × 90 mm']],s:['Üretim dosyaları hazır','Production files ready']},
+ {img:'pcb-vuhf-csf.webp',tag:'PCB · V/UHF',h:['VUHF-CSF: ayarlı cosite filtresi','VUHF-CSF: tunable cosite filter'],
+  p:['30–512 MHz bandında hızlı ayarlanan cosite filtresi; dört kartlık bir setin filtre/alıcı kartı.','A fast-tuning 30–512 MHz cosite filter; the filter/receive board of a four-board set.'],
+  m:[['Ayar < 100 µs (hedef)','Tuning < 100 µs (target)'],['≥ 55 dB bastırma','≥ 55 dB rejection']],s:['Layout yönlendirildi','Layout routed'],w:1},
+ {img:'pcb-vuhf-ics-kutu.webp',tag:'PCB · V/UHF',h:['VUHF-ICS: girişim giderici','VUHF-ICS: interference canceller'],
+  p:['İki antenli uyarlamalı girişim giderme sistemi: RF ön uç, taşıyıcı kart ve kutu içi entegrasyon.','A two-antenna adaptive interference canceller: RF front end, carrier board and enclosure integration.'],
+  m:[['92–106 dB bastırma','92–106 dB cancellation'],['NF 5.9 dB','NF 5.9 dB'],['14 LVDS çifti','14 LVDS pairs']],s:['Yönlendirildi, SI kontrollü','Routed, SI checked'],w:1},
+ {img:'pcb-preselektor.webp',tag:'PCB · V/UHF',h:['V/UHF preselektör','V/UHF preselector'],
+  p:['30–512 MHz bandını üç alt banda bölen ön seçici: anahtarlı LNA, dijital zayıflatıcı ve ayarlı bant geçiren filtre.','A preselector splitting 30–512 MHz into three sub-bands: switched LNA, digital attenuator and tuned band-pass filter.'],
+  m:[['0–16 dB, 0.5 dB adım','0–16 dB, 0.5 dB steps'],['SPI kontrol','SPI control']],s:['Layout sürüyor','Layout in progress'],w:1}
+];
+const C=[
+ {img:'pa24-layout.webp',tag:'SiGe · 24 GHz',h:['Dört yollu güç yükselteci','Four-way power amplifier'],p:['22.2 dBm OP1dB, 25.0 dBm Psat, 10.4 dB kazanç, 100 GHz\'e kadar kararlı; 1.82 × 1.63 mm kalıp (EM\'li son benzetim).','22.2 dBm OP1dB, 25.0 dBm Psat, 10.4 dB gain, stable to 100 GHz; 1.82 × 1.63 mm die (post-layout EM sim.).']},
+ {img:'dsa50-layout.webp',tag:'SiGe · DC–50 GHz',h:['6-bit adımlı zayıflatıcı','6-bit step attenuator'],p:['0.5 dB adımla 31.5 dB aralık, monoton; 50 GHz\'te 6.0 dB referans kayıp ve 0.35 dB RMS hata (kalibreli model).','31.5 dB range in 0.5 dB steps, monotonic; 6.0 dB reference loss and 0.35 dB RMS error at 50 GHz (calibrated model).']},
+ {img:'spdt165-layout.webp',tag:'SiGe · 165 GHz',h:['D-bant SPDT anahtar','D-band SPDT switch'],p:['Ters doymuş SiGe HBT anahtarın açık araçlarla yeniden üretimi; 165 GHz\'te ≈ 2.1 dB araya girme kaybı (EM benzetimi, pedsiz).','A reverse-saturated SiGe HBT switch rebuilt with open tools; ≈ 2.1 dB insertion loss at 165 GHz (EM sim., no pads).']}
+];
+const L=(a)=>`<span lang="tr">${a[0]}</span><span lang="en">${a[1]}</span>`;
+document.getElementById('cards').innerHTML=B.map(b=>`<article class="card"><div class="im"><img src="img/${b.img}" alt="${b.h[0]}" ></div><div class="bd"><span class="tag">${b.tag}</span><h3>${L(b.h)}</h3><p>${L(b.p)}</p><div class="m">${b.m.map(x=>`<span>${L(x)}</span>`).join('')}</div><span class="st${b.w?' w':''}">${L(b.s)}</span></div></article>`).join('');
+document.getElementById('chips').innerHTML=C.map(c=>`<article class="chip"><div class="im"><img src="img/${c.img}" alt="${c.h[0]}" ></div><div class="bd"><span class="tag">${c.tag}</span><h3>${L(c.h)}</h3><p>${L(c.p)}</p></div></article>`).join('');
+
+/* Smith chart */
+const R=230,ns='http://www.w3.org/2000/svg',g=document.getElementById('sg');
+const add=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);g.appendChild(e);return e};
+[0.2,0.5,1,2,5].forEach(r=>add('circle',{cx:R*r/(1+r),cy:0,r:R/(1+r)}));
+add('line',{x1:-R,y1:0,x2:R,y2:0});
+const clip=document.createElementNS(ns,'clipPath');clip.id='uc';const cc=document.createElementNS(ns,'circle');cc.setAttribute('r',R);clip.appendChild(cc);g.parentNode.insertBefore(clip,g);
+const xg=document.createElementNS(ns,'g');xg.setAttribute('clip-path','url(#uc)');g.appendChild(xg);
+[0.2,0.5,1,2,5].forEach(x=>[1,-1].forEach(s=>{const e=document.createElementNS(ns,'circle');e.setAttribute('cx',R);e.setAttribute('cy',-s*R/x);e.setAttribute('r',R/x);xg.appendChild(e)}));
+/* S11 locus spiralling into the centre */
+let d='',N=240;
+for(let i=0;i<=N;i++){const t=i/N,a=0.86*(1-t)**1.35,th=2.4-t*9.6;const x=R*a*Math.cos(th),y=-R*a*Math.sin(th);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+const tr=document.getElementById('trace');tr.setAttribute('d',d);tr.style.setProperty('--L',Math.ceil(tr.getTotalLength()));
+const sl=document.getElementById('startl'),a0=0.86,th0=2.4;sl.setAttribute('x',(R*a0*Math.cos(th0)+4).toFixed(0));sl.setAttribute('y',(-R*a0*Math.sin(th0)+30).toFixed(0));
+
+/* language */
+const root=document.documentElement,bt={tr:document.getElementById('l-tr'),en:document.getElementById('l-en')};
+const set=l=>{root.dataset.lang=l;root.lang=l;for(const k in bt)bt[k].setAttribute('aria-pressed',k===l);try{localStorage.setItem('rz-lang',l)}catch(e){}};
+let s0='tr';try{s0=localStorage.getItem('rz-lang')||((navigator.language||'').startsWith('tr')?'tr':'en')}catch(e){}
+set(s0);
+bt.tr.addEventListener('click',()=>set('tr'));bt.en.addEventListener('click',()=>set('en'));
+}
+</script>
+</body>
+</html>
