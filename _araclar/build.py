@@ -156,8 +156,8 @@ P.append(dict(
          [("Birleştirici", "Combiner")], [("RF çıkış", "RF out", 1)]],
     dia_not=("Bölücü/birleştirici üç kartta farklı: 90° hibrit (balanced), 180° rat-race balun (push-pull), eş fazlı Wilkinson.",
              "The splitter/combiner differs per board: 90° hybrid (balanced), 180° rat-race balun (push-pull), in-phase Wilkinson."),
-    ozet=[("Amaç, topolojinin tek değişken olduğu temiz bir karşılaştırma yapmaktı. Üç kartta da aynı GaN HEMT, aynı bias ağı, aynı RO4350B 0.254 mm stackup ve aynı konnektörler kullanıldı; alt yüz metal taşıyıcıya oturuyor, çalışma darbeli.",
-           "The goal was a clean comparison where topology is the only variable. All three boards share the same GaN HEMT, bias network, RO4350B 0.254 mm stackup and connectors; the bottom side sits on a metal carrier and operation is pulsed."),
+    ozet=[("Projenin amacı, topolojiyi tek değişken olarak ele alan kontrollü bir karşılaştırma yapmaktı. Üç kartta da aynı GaN HEMT, aynı bias ağı, aynı RO4350B 0.254 mm stackup ve aynı konnektörler kullanıldı; alt yüz metal taşıyıcıya oturuyor, çalışma darbeli.",
+           "The objective was a controlled comparison with topology as the only variable. All three boards share the same GaN HEMT, bias network, RO4350B 0.254 mm stackup and connectors; the bottom side sits on a metal carrier and operation is pulsed."),
           ("Benzetim kalibre edilmiş bir GaN vekil modeliyle Xyce harmonik dengede yapıldı. Üçü de 47 dBm'in üzerinde çıkış veriyor; verimde Wilkinson önde. Giriş eşleşmesini temiz tutan tek tasarım balanced: 90° hibrit yansımaları yük yerine sonlandırmaya gönderiyor. Push-pull ve Wilkinson'da giriş S11 ≈ −5 dB'de kalıyor; −10 dB'ye çekmek yaklaşık 5 dB kazanç kaybına mal olduğu için bilinçli olarak bırakıldı ve karar kayda geçti.",
            "Simulation used a calibrated GaN surrogate model in Xyce harmonic balance. All three exceed 47 dBm; Wilkinson leads on efficiency. Only the balanced design keeps a clean input match, because the 90° hybrids send reflections into the termination rather than back to the source. Push-pull and Wilkinson stay near −5 dB input S11; pulling it to −10 dB would cost about 5 dB of gain, so it was left there on purpose and the decision is on record."),
           ("openEMS ile gerçek bakır üzerinden yapılan EM doğrulaması iki sorunu fabrikaya gitmeden yakaladı: bir alt yüz geçidinde zayıf eşleşme (S11 −12.4 dB) ve dren tarafında zayıf bir eşleme. İkisi de karta işlendi, ikinci göz incelemesindeki 3 kritik ve 7 önemli bulgu kapatıldı.",
@@ -191,8 +191,8 @@ P.append(dict(
              "DC path: antenna bias is taken from whichever outputs carry DC, with priority logic; an eFuse limits current, and every port has TVS and reverse-current protection."),
     ozet=[("GPS, GLONASS ve Galileo bantlarını kapsayan bu kart, bir LNA ve iki kademeli Wilkinson ağacıyla tek anteni dört alıcıya dağıtıyor. Kart 57 × 54 mm, 4 katman FR-4, 50 Ω GCPW hatlarla; RF ağacı ayna simetrik ve betikle yönlendirildi.",
            "Covering GPS, GLONASS and Galileo, this board splits one antenna into four receivers with an LNA and a two-stage Wilkinson tree. It is 57 × 54 mm, 4-layer FR-4 with 50 Ω GCPW; the RF tree is mirror-symmetric and routed by script."),
-          ("En öğretici an EM aşamasıydı: ilk kartın EM'li kaskadında faz dengesi 3.45° çıktı, hedefin dışındaydı. Tanı, kavşak beslemelerinin asimetrik olduğunu gösterdi. Beslemeler eksen boyunca hizalanıp toprak via'ları aynalanınca faz dengesi 0.011°'ye, son geometride 0.015°'ye indi. Sorun fabrikada değil, benzetimde bulundu.",
-           "The most instructive moment was the EM stage: the first board's EM cascade showed 3.45° phase imbalance, outside the target. Diagnosis pointed to asymmetric junction feeds. With the feeds aligned along the axis and ground vias mirrored, phase balance dropped to 0.011°, and 0.015° in the final geometry. The problem was found in simulation, not at the fab."),
+          ("Doğrulama sürecinin değerini en iyi EM aşaması gösterdi: ilk geometrinin EM'li kaskad analizinde faz dengesi 3.45° ölçüldü ve hedefin dışında kaldı. Kök neden analizi, kavşak beslemelerindeki asimetriyi ortaya koydu. Beslemeler eksen boyunca hizalanıp toprak via'ları aynalanınca faz dengesi 0.011°'ye, son geometride 0.015°'ye indi. Sorun üretimden önce, benzetim aşamasında tespit edilip giderildi.",
+           "The EM stage best demonstrated the value of the verification process: the EM cascade of the first geometry showed 3.45° phase imbalance, outside the target. Root-cause analysis identified asymmetric junction feeds. With the feeds aligned along the axis and ground vias mirrored, phase balance dropped to 0.011°, and 0.015° in the final geometry. The issue was identified and resolved in simulation, before manufacturing."),
           ("Akım sınırlamada ayrık çözüm ngspice'ta kısa devre kaybı nedeniyle elendi ve entegre bir eFuse seçildi. İkinci göz incelemesinden sonra her DC porta seri P-MOS ve TVS eklendi.",
            "For current limiting, a discrete design was dropped after ngspice showed its short-circuit loss, and an integrated eFuse was chosen. After the second-eye review a series P-MOS and TVS were added on every DC port.")],
     bars=dict(t=("Faz dengesi, EM'li kaskad (°)", "Phase balance, EM cascade (°)"), max=3.45,
@@ -223,8 +223,8 @@ P.append(dict(
            "Built on the idea of flattening the main GaN arm's drain voltage waveform with a second harmonic to lift efficiency. Two options were compared with ideal waveforms at the architecture stage; the injection architecture was chosen, and passive reactive termination stays on the board as a fallback."),
           ("Benzetimde açık bir GaN modeli (ASM-HEMT, ngspice) ve openEMS kullanıldı. Model, üretici S-parametrelerine göre kontrol edildi ve iyimser bulunduğu yerlerde verime düzeltme payı uygulandı. Diplexer f0'da 0.24 dB kayıpla tam dalga EM'den geçti; kart 10 MHz–18 GHz arasında koşulsuz kararlı.",
            "Simulation used an open GaN model (ASM-HEMT in ngspice) and openEMS. The model was checked against vendor S-parameters, and an efficiency correction was applied where it was optimistic. The diplexer passed full-wave EM with 0.24 dB loss at f0; the board is unconditionally stable from 10 MHz to 18 GHz."),
-          ("Yardımcı kol yeniden tasarlanınca benzetimde toplam PAE %71.8'e çıktı. Bu bir benzetim sonucu; verim rakamı tezgahta doğrulanana kadar ihtiyatla okunmalı.",
-           "After the auxiliary arm was redesigned, total PAE reached 71.8 % in simulation. It is a simulation result; read the efficiency figure with care until the bench confirms it.")],
+          ("Yardımcı kol yeniden tasarlanınca benzetimde toplam PAE %71.8'e çıktı. Bu değer bir benzetim sonucudur ve ölçümle doğrulanana kadar ön tahmin olarak değerlendirilmelidir.",
+           "After the auxiliary arm was redesigned, total PAE reached 71.8 % in simulation. This is a simulation result and should be treated as an estimate until confirmed by measurement.")],
     bars=None,
     tl=[("21 Kas", ("Şartname ve gereksinimler", "Specification and requirements"), ("42 izlenebilir gereksinim, soru listesi ve faz planı.", "42 traceable requirements, question list and phase plan.")),
         ("21 Kas", ("Mimari ve parçalar", "Architecture and parts"), ("Enjeksiyon mimarisi seçildi; GaN transistörden konnektöre 11 parça kartı.", "Injection architecture chosen; 11 part cards from GaN transistor to connectors.")),
@@ -354,12 +354,12 @@ def proje_sayfasi(p, i):
     tl = ""
     if p.get("tl"):
         li = "".join(f'<li><small>{L(d, d.replace("Ara", "Dec").replace("Kas", "Nov"))}</small><b>{LT(h)}</b><p>{LT(t)}</p></li>' for d, h, t in p["tl"])
-        tl = f'''<section class="band proc"><div class="in"><h2>{L("Gereksinimden üretim paketine", "From requirements to fab package")}</h2>
-<p class="lead">{L("Her aşama bir kapıyla kapandı; aşağıdaki adımlar proje kaydından.", "Every phase closed with a gate; the steps below come from the project log.")}</p><ol class="tl2">{li}</ol></div></section>'''
+        tl = f'''<section class="band proc"><div class="in"><h2>{L("Gereksinim analizinden üretim paketine", "From requirements analysis to production package")}</h2>
+<p class="lead">{L("Her aşama resmi bir onay kapısıyla tamamlandı. Aşağıdaki adımlar proje kayıtlarından derlenmiştir.", "Each phase was completed through a formal approval gate. The steps below are compiled from the project records.")}</p><ol class="tl2">{li}</ol></div></section>'''
     vid = ""
     if p["id"] in VIDEO:
         u = VIDEO[p["id"]]
-        vid = f'''<div><h2>{L("Yapım videosu", "Build video")}</h2><div class="vid"><iframe src="https://www.linkedin.com/embed/feed/update/{u}" title="LinkedIn video" loading="lazy" allowfullscreen></iframe>
+        vid = f'''<div><h2>{L("Proje videosu", "Project video")}</h2><div class="vid"><iframe src="https://www.linkedin.com/embed/feed/update/{u}" title="LinkedIn video" loading="lazy" allowfullscreen></iframe>
 <a href="https://www.linkedin.com/feed/update/{u}/" target="_blank" rel="noopener">{L("LinkedIn'de aç →", "Open on LinkedIn →")}</a></div></div>'''
     onceki = P[i - 1]
     sonraki = P[(i + 1) % len(P)]
@@ -371,18 +371,18 @@ def proje_sayfasi(p, i):
 </div></section>
 <section class="band"><div class="in">
  <div class="kfig">{figs}</div>
- <p class="note2">{L("Aksi belirtilmedikçe değerler benzetim ya da tasarım hedefidir; ölçüm sonuçları ilk numunelerle eklenecek.", "Figures are simulation or design targets unless stated; measured results will be added with first articles.")}</p>
+ <p class="note2">{L("Aksi belirtilmedikçe değerler benzetim sonuçları veya tasarım hedefleridir; ölçüm sonuçları ilk numunelerle birlikte yayımlanacaktır.", "Unless stated otherwise, figures are simulation results or design targets; measured results will be published with first articles.")}</p>
  <h2 style="margin-top:44px">{L("Blok şema", "Block diagram")}</h2>
  <div class="diabox">{diyagram(p["dia"], p["id"])}</div>
  <p class="note2">{LT(p["dia_not"])}</p>
  <div class="two" style="margin-top:44px">
-  <div class="prose"><h2 style="margin-top:0">{L("Tasarım notları", "Design notes")}</h2>{ozet}{bars}</div>
+  <div class="prose"><h2 style="margin-top:0">{L("Teknik değerlendirme", "Technical assessment")}</h2>{ozet}{bars}</div>
   <div><h2>{L("Doğrulama", "Verification")}</h2><table class="vt"><tbody>{vt}</tbody></table>
-  <div class="bench"><b>●</b><span>{L("Tezgah ölçümü: ilk numuneler bekleniyor. Ölçülen ve benzetilen eğriler burada yan yana yayımlanacak.", "Bench measurement: awaiting first articles. Measured and simulated curves will be published here side by side.")}</span></div></div>
+  <div class="bench"><b>●</b><span>{L("Ölçüm doğrulaması: ilk numuneler bekleniyor. Ölçüm sonuçları, benzetim sonuçlarıyla karşılaştırmalı olarak bu sayfada yayımlanacaktır.", "Measurement validation: awaiting first articles. Measured results will be published on this page in comparison with simulation.")}</span></div></div>
  </div>
 </div></section>
 {tl}
-{f'<section class="band"><div class="in two">{vid}<div class="prose"><h2>{L("Benzer bir kart mı gerekiyor?", "Need a similar board?")}</h2><p>{L("Tek sayfalık bir şartname yeterli. Gereksinimleri birlikte netleştirir, mimari seçeneklerini ve bir zaman planını öneririz.", "A one-page specification is enough. We clarify the requirements together and propose architecture options and a schedule.")}</p><a class="btn p" href="../index.html#iletisim">{L("Teklif isteyin", "Request a quote")}</a></div></div></section>' if vid else f'<section class="band" style="padding-top:0"><div class="in"><a class="btn p" href="../index.html#iletisim">{L("Benzer bir kart için teklif isteyin", "Request a quote for a similar board")}</a></div></section>'}
+{f'<section class="band"><div class="in two">{vid}<div class="prose"><h2>{L("Benzer bir ihtiyacınız mı var?", "Do you have a similar requirement?")}</h2><p>{L("Başlamak için kısa bir şartname yeterlidir. Gereksinimlerinizi birlikte netleştirir, mimari seçenekleri ve takvimi içeren bir teklif sunarız.", "A short specification is enough to begin. We clarify your requirements together and submit a proposal covering architecture options and a schedule.")}</p><a class="btn p" href="../index.html#iletisim">{L("Teklif talep edin", "Request a proposal")}</a></div></div></section>' if vid else f'<section class="band" style="padding-top:0"><div class="in"><a class="btn p" href="../index.html#iletisim">{L("Benzer bir tasarım için teklif talep edin", "Request a proposal for a similar design")}</a></div></section>'}
 <section class="band proc" style="padding-block:28px"><div class="in" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
  <a class="more" href="{onceki["id"]}.html">← {LT(onceki["h"])}</a><a class="more" href="{sonraki["id"]}.html">{LT(sonraki["h"])} →</a>
 </div></section>'''
@@ -395,7 +395,7 @@ for i, p in enumerate(P):
 # ---------------------------------------------------------------- araçlar
 ARAC = f'''<section class="band ph" style="padding-block:clamp(40px,5vw,64px)"><div class="in" style="grid-template-columns:1fr">
 <div><h1>{L("RF hesap araçları", "RF calculators")}</h1>
-<p class="sub">{L("Günlük tasarımda en sık açtığımız üç hesap, tarayıcıda. Sonuçlar ön tahmindir; son söz benzetimin.", "The three calculations we open most often, in the browser. Results are first estimates; simulation has the final word.")}</p>
+<p class="sub">{L("Tasarım ön hesapları için üç pratik araç. Sonuçlar ön tahmin niteliğindedir; nihai doğrulama benzetim ve ölçümle yapılmalıdır.", "Three practical tools for first-pass design calculations. Results are estimates; final verification should be done by simulation and measurement.")}</p>
 <div class="btns" style="margin-top:22px"><a class="btn s" href="#eslestirme">{L("L-ağı eşleştirme", "L-network matching")}</a><a class="btn s" href="#kaskad">{L("Kaskad bütçesi", "Cascade budget")}</a><a class="btn s" href="#mikroserit">{L("Mikroşerit hat", "Microstrip line")}</a></div></div>
 </div></section>
 <section class="band"><div class="in">
@@ -447,7 +447,7 @@ sayfa("araclar/index.html", "RF hesap araçları", "L-ağı eşleştirme, kaskad
 # ---------------------------------------------------------------- blog
 BLOG = [
     dict(id="x-bant-pa-topolojisi", img="pcb-xpa3.webp", tarih="2026-12-13",
-         h=("X-bantta hangi PA topolojisi kazanır?", "Which PA topology wins at X-band?"),
+         h=("X-bant GaN güç yükselteçlerinde topoloji karşılaştırması", "Topology comparison for X-band GaN power amplifiers"),
          o=("Aynı GaN transistörle balanced, push-pull ve Wilkinson: çıkış gücü, verim ve giriş eşleşmesi arasındaki takas.",
             "Balanced, push-pull and Wilkinson with the same GaN transistor: the trade between output power, efficiency and input match."),
          g=[("p", ("İki kollu bir GaN güç katını birleştirmenin üç klasik yolu var ve her biri farklı bir şey vaat ediyor. Kâğıt üzerindeki karşılaştırmalar genelde farklı transistörler, farklı kartlar ve farklı ölçüm düzenleriyle yapılır; bu yüzden sonuç topolojiden çok diğer farkları yansıtır. XPA3'te bunu tersine çevirdik: üç kartta da aynı GaN HEMT, aynı bias, aynı RO4350B stackup ve aynı konnektörler. Tek değişken bölücü ve birleştirici.",
@@ -459,24 +459,24 @@ BLOG = [
             ("p", ("180° rat-race balunlu push-pull ve eş fazlı Wilkinson, kol yansımalarını girişe geri gönderir; giriş S11 yaklaşık −5 dB'de kalıyor. Bunu −10 dB'ye çekmek mümkün, ama kayıplı eşleme taraması yaklaşık 5 dB kazanç kaybı gösterdi. Bu yüzden eşleşmeyi bıraktık ve kararı gerekçesiyle kayda geçirdik. Verimde ise Wilkinson %42 PAE ile önde.",
                      "Push-pull with 180° rat-race baluns and the in-phase Wilkinson send arm reflections back to the input; input S11 stays near −5 dB. Pulling it to −10 dB is possible, but a lossy-matching sweep showed about 5 dB of gain loss. So we left the match where it is and recorded the decision with its reasoning. On efficiency, Wilkinson leads with 42 % PAE.")),
             ("h", ("EM, fabrikadan önce", "EM, before the fab")),
-            ("p", ("Devre benzetimi favorileri seçti, ama bakır kendi sözünü söyler. openEMS ile gerçek kart geometrisi üzerinden yaptığımız EM koşusu, bir alt yüz geçidinde zayıf eşleşmeyi (S11 −12.4 dB) ve dren tarafında zayıf bir eşlemeyi yakaladı. İkisi de üretim dosyası çıkmadan düzeltildi. Kartlar tezgaha gittiğinde kazananı ölçüm belirleyecek; sonuçları burada paylaşacağız.",
-                     "Circuit simulation picked the favourites, but copper has its own say. An openEMS run on the real board geometry caught a weak match at a bottom-side crossover (S11 −12.4 dB) and a weak drain match. Both were fixed before production files went out. When the boards reach the bench, measurement will name the winner; we will share the results here.")),
+            ("p", ("Devre benzetimi güçlü adayları belirledi; ancak nihai performansı belirleyen, üretilecek bakır geometrisidir. openEMS ile gerçek kart geometrisi üzerinden yaptığımız EM koşusu, bir alt yüz geçidinde zayıf eşleşmeyi (S11 −12.4 dB) ve dren tarafında zayıf bir eşlemeyi yakaladı. İkisi de üretim dosyası çıkmadan düzeltildi. Nihai karşılaştırma ölçümle yapılacak ve sonuçlar bu sayfada yayımlanacaktır.",
+                     "Circuit simulation identified the strongest candidates; final performance, however, is set by the copper geometry that will be manufactured. An openEMS run on the real board geometry caught a weak match at a bottom-side crossover (S11 −12.4 dB) and a weak drain match. Both were fixed before production files went out. The final comparison will be made by measurement, and the results will be published on this page.")),
             ("p", ("Tüm değerler benzetimdir (kalibre GaN vekil modeli, Xyce harmonik denge).", "All figures are simulation (calibrated GaN surrogate model, Xyce harmonic balance)."))],
          proje="xpa3"),
     dict(id="iki-gunde-gnss-bolucu", img="gas4-izo.webp", tarih="2026-12-10",
-         h=("İki günde aktif GNSS bölücü: EM'in yakaladığı 3.45°", "An active GNSS splitter in two days: the 3.45° that EM caught"),
+         h=("Aktif GNSS bölücüde faz dengesi: EM doğrulamasının önemi", "Phase balance in an active GNSS splitter: why EM verification matters"),
          o=("Simetrik görünen bir Wilkinson ağacında faz dengesini bozan küçük bir kavşak ayrıntısı ve düzeltmesi.",
             "A small junction detail that broke phase balance in a symmetric-looking Wilkinson tree, and how it was fixed."),
          g=[("p", ("GAS-4, tek bir GNSS antenini dört alıcıya dağıtan aktif bir bölücü: girişte bir LNA, ardından iki kademeli Wilkinson ağacı. Dört çıkışın birbirine fazda ve genlikte çok yakın olması gerekiyor; çünkü bu tür bölücüler çoğu zaman aynı anteni paylaşan alıcılar arasında karşılaştırma yapılan sistemlerde kullanılır.",
                      "GAS-4 is an active splitter that feeds four receivers from one GNSS antenna: an LNA at the input, then a two-stage Wilkinson tree. The four outputs need to be very close in phase and amplitude, because such splitters are often used where receivers sharing one antenna are compared.")),
-            ("h", ("Kâğıtta simetrik, bakırda değil", "Symmetric on paper, not in copper")),
+            ("h", ("Şematikte simetrik, bakırda değil", "Symmetric on paper, not in copper")),
             ("p", ("RF ağacını ayna simetrik çizdik ve dört yolun boyunu betikle eşitledik; şematik ve devre benzetimi kusursuzdu. EM'li kaskad ise faz dengesini 3.45° gösterdi. Tanı koşuları sorunu kavşak beslemelerinde buldu: besleme hattı kavşağa eksenden biraz kayık giriyordu ve bu, iki kola giden akımı hafifçe dengesizleştiriyordu.",
                      "We drew the RF tree mirror-symmetric and equalised the four path lengths by script; schematic and circuit simulation were flawless. The EM cascade, however, showed 3.45° of phase imbalance. Diagnostic runs located the problem at the junction feeds: the feed line entered the junction slightly off-axis, which unbalanced the current into the two arms.")),
             ("h", ("Düzeltme", "The fix")),
             ("p", ("Beslemeleri eksen boyunca hizaladık, toprak via'larını aynaladık ve kolları yeniden boyladık. Faz dengesi 0.011°'ye, son kart geometrisinde 0.015°'ye indi; genlik dengesi 0.002 dB. Dört RF yolu arasındaki boy farkı 8 µm.",
                      "We aligned the feeds along the axis, mirrored the ground vias and re-sized the arms. Phase balance dropped to 0.011°, and 0.015° in the final board geometry; amplitude balance 0.002 dB. The length mismatch between the four RF paths is 8 µm.")),
-            ("p", ("Bu hata fabrikadan dönen bir kartta ortaya çıksaydı bir revizyon ve birkaç hafta demekti. Benzetimde bulunduğu için iki günlük takvime sığdı: 30 izlenebilir gereksinim, 47 kayıtlı karar, ERC/DRC 0 ve tam üretim paketi.",
-                     "Had this shown up on a board back from the fab, it would have meant a revision and several weeks. Found in simulation, it fit into a two-day schedule: 30 traced requirements, 47 recorded decisions, ERC/DRC 0 and a full production package.")),
+            ("p", ("Bu hata üretimden dönen bir kartta fark edilseydi, ek bir revizyon ve haftalarca gecikme anlamına gelirdi. Benzetim aşamasında tespit edildiği için proje iki günlük takvim içinde tamamlandı: 30 izlenebilir gereksinim, 47 kayıtlı karar, ERC/DRC 0 ve tam üretim paketi.",
+                     "Had it surfaced on a board back from manufacturing, it would have meant an additional revision and weeks of delay. Caught in simulation, the project was completed within a two-day schedule: 30 traced requirements, 47 recorded decisions, ERC/DRC 0 and a full production package.")),
             ("p", ("Değerler benzetimdir (Qucs-S kaskadı, openEMS).", "Figures are simulation (Qucs-S cascade, openEMS)."))],
          proje="gas4"),
 ]
@@ -495,8 +495,8 @@ for b in BLOG:
 
 kart = "".join(f'''<a class="post" href="{b["id"]}.html"><img src="../img/{b["img"]}" alt=""><div><small>{b["tarih"]}</small><h3>{LT(b["h"])}</h3><p>{LT(b["o"])}</p></div></a>''' for b in BLOG)
 sayfa("blog/index.html", "Blog", "Rezona teknik notları: RF tasarım, benzetim ve doğrulama.",
-      f'''<section class="band ph" style="padding-block:clamp(40px,5vw,64px)"><div class="in" style="grid-template-columns:1fr"><div><h1>{L("Teknik notlar", "Technical notes")}</h1>
-<p class="sub">{L("Tasarımlarımızdan öğrendiklerimiz: neyin işe yaradığı, neyin yaramadığı ve benzetimin neyi yakaladığı.", "What our designs taught us: what worked, what did not, and what simulation caught.")}</p></div></div></section>
+      f'''<section class="band ph" style="padding-block:clamp(40px,5vw,64px)"><div class="in" style="grid-template-columns:1fr"><div><h1>{L("Teknik yayınlar", "Technical publications")}</h1>
+<p class="sub">{L("Projelerimizden teknik değerlendirmeler, tasarım kararlarının gerekçeleri ve doğrulama sürecinden bulgular.", "Technical assessments from our projects, the rationale behind design decisions and findings from our verification process.")}</p></div></div></section>
 <section class="band"><div class="in"><div class="posts">{kart}</div></div></section>''', "blog")
 
 # ana sayfa için blog/teaser verisi
