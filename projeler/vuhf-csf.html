@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VUHF-CSF: ayarlı cosite filtresi · Rezona</title>
+<meta name="description" content="Bir telsizin başka vericilerin yanında gönderip alabilmesi için her iki yolda hızlı ayarlanan filtre ve 50 W verici yükselteci.">
+<link rel="icon" href="../img/favicon.png">
+<meta property="og:title" content="VUHF-CSF: ayarlı cosite filtresi · Rezona">
+<meta property="og:description" content="Bir telsizin başka vericilerin yanında gönderip alabilmesi için her iki yolda hızlı ayarlanan filtre ve 50 W verici yükselteci.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=4">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="7"/>
+  <g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6">
+   <circle cx="70" cy="50" r="22"/><circle cx="60" cy="50" r="32"/><line x1="5" y1="50" x2="92" y2="50"/>
+   <path d="M92 50A45 45 0 0 0 50 8"/><path d="M92 50A45 45 0 0 1 50 92"/>
+  </g>
+  <path d="M33 78V24h18a15 15 0 0 1 0 30H33M49 54l16 24" fill="none" stroke="#00a99d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="50" r="5" fill="#00a99d"/>
+ </symbol>
+</svg>
+<header>
+ <div class="in">
+  <a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Rezona</a>
+  <nav><a href="../index.html#hizmetler"><span lang="tr">Hizmetler</span><span lang="en">Services</span></a><a href="../index.html#portfoy" aria-current=page><span lang="tr">Portföy</span><span lang="en">Portfolio</span></a><a href="../araclar/index.html"><span lang="tr">Araçlar</span><span lang="en">Tools</span></a><a href="../blog/index.html"><span lang="tr">Blog</span><span lang="en">Blog</span></a><a href="../index.html#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a></nav>
+  <div class="lang" role="group" aria-label="Dil / Language">
+   <button id="l-tr" type="button" aria-pressed="true">TR</button>
+   <button id="l-en" type="button" aria-pressed="false">EN</button>
+  </div>
+ </div>
+</header>
+<main>
+<section class="band ph"><div class="in">
+ <div><a class="crumb" href="../index.html#portfoy">← <span lang="tr">Portföy</span><span lang="en">Portfolio</span></a><span class="tag">PCB · V/UHF</span>
+ <h1><span lang="tr">VUHF-CSF: ayarlı cosite filtresi</span><span lang="en">VUHF-CSF: tunable cosite filter</span></h1><p class="sub"><span lang="tr">Bir telsizin başka vericilerin yanında gönderip alabilmesi için her iki yolda hızlı ayarlanan filtre ve 50 W verici yükselteci.</span><span lang="en">Lets a radio transmit and receive next to other emitters: a fast-tuned filter on both paths and a 50 W transmit amplifier.</span></p>
+ <p class="st w" style="margin-top:20px;color:#fff"><span lang="tr">Layout yönlendirildi</span><span lang="en">Layout routed</span></p></div>
+ <img src="../img/pcb-vuhf-csf.webp" alt="VUHF-CSF: ayarlı cosite filtresi">
+</div></section>
+<section class="band"><div class="in">
+ <div class="kfig"><div><b>&lt; 100 µs</b><span><span lang="tr">ayar süresi hedefi (50 µs amaç)</span><span lang="en">tuning time target (50 µs goal)</span></span></div><div><b>≥ 55 dB</b><span><span lang="tr">±%5 açıklıkta seçicilik</span><span lang="en">selectivity at ±5 % offset</span></span></div><div><b>50 W</b><span><span lang="tr">verici gücü (100 W sürümü planlı)</span><span lang="en">transmit power (100 W variant planned)</span></span></div><div><b>≤ −60 dBc</b><span><span lang="tr">harmonikler</span><span lang="en">harmonics</span></span></div></div>
+ <p class="note2"><span lang="tr">Aksi belirtilmedikçe değerler benzetim ya da tasarım hedefidir; ölçüm sonuçları ilk numunelerle eklenecek.</span><span lang="en">Figures are simulation or design targets unless stated; measured results will be added with first articles.</span></p>
+ <h2 style="margin-top:44px"><span lang="tr">Blok şema</span><span lang="en">Block diagram</span></h2>
+ <div class="diabox"><svg class="dia" viewBox="0 0 748 128" role="img" style="min-width:640px" aria-label="Blok şema"><defs><marker id="arvuhf-csf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" style="stroke:none;marker-end:none"/></marker></defs><path style="color:var(--mut);marker-end:url(#arvuhf-csf)" d="M155 33.0C176.5 33.0 176.5 33.0 198 33.0"/><path style="color:var(--mut);marker-end:url(#arvuhf-csf)" d="M155 95.0C176.5 95.0 176.5 95.0 198 95.0"/><path style="color:var(--mut);marker-end:url(#arvuhf-csf)" d="M351 33.0C372.5 33.0 372.5 33.0 394 33.0"/><path style="color:var(--mut);marker-end:url(#arvuhf-csf)" d="M351 95.0C372.5 95.0 372.5 95.0 394 95.0"/><path style="color:var(--mut);marker-end:url(#arvuhf-csf)" d="M547 33.0C568.5 33.0 568.5 64.0 590 64.0"/><path style="color:var(--mut);marker-end:url(#arvuhf-csf)" d="M547 95.0C568.5 95.0 568.5 64.0 590 64.0"/><rect class="k" x="5" y="10.0" width="150" height="46" rx="10"/><text class="w" x="80.0" y="37.5" text-anchor="middle"><tspan lang="tr">Verici</tspan><tspan lang="en">Transmitter</tspan></text><rect class="k" x="5" y="72.0" width="150" height="46" rx="10"/><text class="w" x="80.0" y="99.5" text-anchor="middle"><tspan lang="tr">Alıcı</tspan><tspan lang="en">Receiver</tspan></text><rect x="201" y="10.0" width="150" height="46" rx="10"/><text x="276.0" y="37.5" text-anchor="middle"><tspan lang="tr">PA 50 W</tspan><tspan lang="en">PA 50 W</tspan></text><rect x="201" y="72.0" width="150" height="46" rx="10"/><text x="276.0" y="99.5" text-anchor="middle"><tspan lang="tr">Ayarlı filtre</tspan><tspan lang="en">Tuned filter</tspan></text><rect x="397" y="10.0" width="150" height="46" rx="10"/><text x="472.0" y="37.5" text-anchor="middle"><tspan lang="tr">Ayarlı filtre</tspan><tspan lang="en">Tuned filter</tspan></text><rect x="397" y="72.0" width="150" height="46" rx="10"/><text x="472.0" y="99.5" text-anchor="middle"><tspan lang="tr">RF arayüz</tspan><tspan lang="en">RF interface</tspan></text><rect class="k" x="593" y="41.0" width="150" height="46" rx="10"/><text class="w" x="668.0" y="68.5" text-anchor="middle"><tspan lang="tr">Anten</tspan><tspan lang="en">Antenna</tspan></text></svg></div>
+ <p class="note2"><span lang="tr">Dört kartlık set: PA, RF arayüz, filtre/alıcı ve güç/kontrol.</span><span lang="en">Four-board set: PA, RF interface, filter/receive and power/control.</span></p>
+ <div class="two" style="margin-top:44px">
+  <div class="prose"><h2 style="margin-top:0"><span lang="tr">Tasarım notları</span><span lang="en">Design notes</span></h2><p><span lang="tr">Filtre, bileşen saçılımıyla Monte Carlo benzetiminden geçti; geçiş bandını tutmak için LUT kalibrasyonu eklendi. Tüm sayılar gereksinim ya da benzetim hedefidir.</span><span lang="en">The filter went through Monte Carlo simulation with component spread; LUT calibration was added to hold the passband. All numbers are requirements or simulation targets.</span></p></div>
+  <div><h2><span lang="tr">Doğrulama</span><span lang="en">Verification</span></h2><table class="vt"><tbody><tr><td><span lang="tr">Bant</span><span lang="en">Band</span></td><td>30–512 MHz</td></tr><tr><td><span lang="tr">Kart seti</span><span lang="en">Board set</span></td><td><span lang="tr">4 kart</span><span lang="en">4 boards</span></td></tr><tr><td><span lang="tr">Durum</span><span lang="en">Status</span></td><td><span lang="tr">Layout yönlendirildi</span><span lang="en">Layout routed</span></td></tr></tbody></table>
+  <div class="bench"><b>●</b><span><span lang="tr">Tezgah ölçümü: ilk numuneler bekleniyor. Ölçülen ve benzetilen eğriler burada yan yana yayımlanacak.</span><span lang="en">Bench measurement: awaiting first articles. Measured and simulated curves will be published here side by side.</span></span></div></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in"><a class="btn p" href="../index.html#iletisim"><span lang="tr">Benzer bir kart için teklif isteyin</span><span lang="en">Request a quote for a similar board</span></a></div></section>
+<section class="band proc" style="padding-block:28px"><div class="in" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+ <a class="more" href="rfm3i2o.html">← <span lang="tr">RFM-3I2O: alıcı dağıtım modülü</span><span lang="en">RFM-3I2O: receive distribution module</span></a><a class="more" href="vuhf-ics.html"><span lang="tr">VUHF-ICS: uyarlamalı girişim giderici</span><span lang="en">VUHF-ICS: adaptive interference canceller</span> →</a>
+</div></section>
+</main>
+<footer>
+ <div class="in">
+  <a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Rezona</a>
+  <span><a href="https://www.linkedin.com/company/rezonai/" target="_blank" rel="noopener">LinkedIn</a> · dorukyldn@gmail.com · Perfectly matched RF. · © 2026 Rezona</span>
+ </div>
+</footer>
+<script src="../js/site.js?v=4"></script>
+
+</body>
+</html>

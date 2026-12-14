@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog · Rezona</title>
+<meta name="description" content="Rezona teknik notları: RF tasarım, benzetim ve doğrulama.">
+<link rel="icon" href="../img/favicon.png">
+<meta property="og:title" content="Blog · Rezona">
+<meta property="og:description" content="Rezona teknik notları: RF tasarım, benzetim ve doğrulama.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=4">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="7"/>
+  <g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6">
+   <circle cx="70" cy="50" r="22"/><circle cx="60" cy="50" r="32"/><line x1="5" y1="50" x2="92" y2="50"/>
+   <path d="M92 50A45 45 0 0 0 50 8"/><path d="M92 50A45 45 0 0 1 50 92"/>
+  </g>
+  <path d="M33 78V24h18a15 15 0 0 1 0 30H33M49 54l16 24" fill="none" stroke="#00a99d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="50" r="5" fill="#00a99d"/>
+ </symbol>
+</svg>
+<header>
+ <div class="in">
+  <a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Rezona</a>
+  <nav><a href="../index.html#hizmetler"><span lang="tr">Hizmetler</span><span lang="en">Services</span></a><a href="../index.html#portfoy"><span lang="tr">Portföy</span><span lang="en">Portfolio</span></a><a href="../araclar/index.html"><span lang="tr">Araçlar</span><span lang="en">Tools</span></a><a href="../blog/index.html" aria-current=page><span lang="tr">Blog</span><span lang="en">Blog</span></a><a href="../index.html#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a></nav>
+  <div class="lang" role="group" aria-label="Dil / Language">
+   <button id="l-tr" type="button" aria-pressed="true">TR</button>
+   <button id="l-en" type="button" aria-pressed="false">EN</button>
+  </div>
+ </div>
+</header>
+<main>
+<section class="band ph" style="padding-block:clamp(40px,5vw,64px)"><div class="in" style="grid-template-columns:1fr"><div><h1><span lang="tr">Teknik notlar</span><span lang="en">Technical notes</span></h1>
+<p class="sub"><span lang="tr">Tasarımlarımızdan öğrendiklerimiz: neyin işe yaradığı, neyin yaramadığı ve benzetimin neyi yakaladığı.</span><span lang="en">What our designs taught us: what worked, what did not, and what simulation caught.</span></p></div></div></section>
+<section class="band"><div class="in"><div class="posts"><a class="post" href="x-bant-pa-topolojisi.html"><img src="../img/pcb-xpa3.webp" alt=""><div><small>2026-12-13</small><h3><span lang="tr">X-bantta hangi PA topolojisi kazanır?</span><span lang="en">Which PA topology wins at X-band?</span></h3><p><span lang="tr">Aynı GaN transistörle balanced, push-pull ve Wilkinson: çıkış gücü, verim ve giriş eşleşmesi arasındaki takas.</span><span lang="en">Balanced, push-pull and Wilkinson with the same GaN transistor: the trade between output power, efficiency and input match.</span></p></div></a><a class="post" href="iki-gunde-gnss-bolucu.html"><img src="../img/gas4-izo.webp" alt=""><div><small>2026-12-10</small><h3><span lang="tr">İki günde aktif GNSS bölücü: EM'in yakaladığı 3.45°</span><span lang="en">An active GNSS splitter in two days: the 3.45° that EM caught</span></h3><p><span lang="tr">Simetrik görünen bir Wilkinson ağacında faz dengesini bozan küçük bir kavşak ayrıntısı ve düzeltmesi.</span><span lang="en">A small junction detail that broke phase balance in a symmetric-looking Wilkinson tree, and how it was fixed.</span></p></div></a></div></div></section>
+</main>
+<footer>
+ <div class="in">
+  <a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Rezona</a>
+  <span><a href="https://www.linkedin.com/company/rezonai/" target="_blank" rel="noopener">LinkedIn</a> · dorukyldn@gmail.com · Perfectly matched RF. · © 2026 Rezona</span>
+ </div>
+</footer>
+<script src="../js/site.js?v=4"></script>
+
+</body>
+</html>

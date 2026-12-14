@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İki günde aktif GNSS bölücü: EM&#x27;in yakaladığı 3.45° · Rezona</title>
+<meta name="description" content="Simetrik görünen bir Wilkinson ağacında faz dengesini bozan küçük bir kavşak ayrıntısı ve düzeltmesi.">
+<link rel="icon" href="../img/favicon.png">
+<meta property="og:title" content="İki günde aktif GNSS bölücü: EM&#x27;in yakaladığı 3.45° · Rezona">
+<meta property="og:description" content="Simetrik görünen bir Wilkinson ağacında faz dengesini bozan küçük bir kavşak ayrıntısı ve düzeltmesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=4">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="7"/>
+  <g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6">
+   <circle cx="70" cy="50" r="22"/><circle cx="60" cy="50" r="32"/><line x1="5" y1="50" x2="92" y2="50"/>
+   <path d="M92 50A45 45 0 0 0 50 8"/><path d="M92 50A45 45 0 0 1 50 92"/>
+  </g>
+  <path d="M33 78V24h18a15 15 0 0 1 0 30H33M49 54l16 24" fill="none" stroke="#00a99d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="50" r="5" fill="#00a99d"/>
+ </symbol>
+</svg>
+<header>
+ <div class="in">
+  <a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Rezona</a>
+  <nav><a href="../index.html#hizmetler"><span lang="tr">Hizmetler</span><span lang="en">Services</span></a><a href="../index.html#portfoy"><span lang="tr">Portföy</span><span lang="en">Portfolio</span></a><a href="../araclar/index.html"><span lang="tr">Araçlar</span><span lang="en">Tools</span></a><a href="../blog/index.html" aria-current=page><span lang="tr">Blog</span><span lang="en">Blog</span></a><a href="../index.html#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a></nav>
+  <div class="lang" role="group" aria-label="Dil / Language">
+   <button id="l-tr" type="button" aria-pressed="true">TR</button>
+   <button id="l-en" type="button" aria-pressed="false">EN</button>
+  </div>
+ </div>
+</header>
+<main>
+<section class="band ph" style="padding-block:clamp(40px,5vw,72px)"><div class="in">
+<div><a class="crumb" href="index.html">← Blog</a><span class="tag">2026-12-10</span><h1><span lang="tr">İki günde aktif GNSS bölücü: EM'in yakaladığı 3.45°</span><span lang="en">An active GNSS splitter in two days: the 3.45° that EM caught</span></h1><p class="sub"><span lang="tr">Simetrik görünen bir Wilkinson ağacında faz dengesini bozan küçük bir kavşak ayrıntısı ve düzeltmesi.</span><span lang="en">A small junction detail that broke phase balance in a symmetric-looking Wilkinson tree, and how it was fixed.</span></p></div>
+<img src="../img/gas4-izo.webp" alt=""></div></section>
+<section class="band"><article class="blog"><p><span lang="tr">GAS-4, tek bir GNSS antenini dört alıcıya dağıtan aktif bir bölücü: girişte bir LNA, ardından iki kademeli Wilkinson ağacı. Dört çıkışın birbirine fazda ve genlikte çok yakın olması gerekiyor; çünkü bu tür bölücüler çoğu zaman aynı anteni paylaşan alıcılar arasında karşılaştırma yapılan sistemlerde kullanılır.</span><span lang="en">GAS-4 is an active splitter that feeds four receivers from one GNSS antenna: an LNA at the input, then a two-stage Wilkinson tree. The four outputs need to be very close in phase and amplitude, because such splitters are often used where receivers sharing one antenna are compared.</span></p><h2><span lang="tr">Kâğıtta simetrik, bakırda değil</span><span lang="en">Symmetric on paper, not in copper</span></h2><p><span lang="tr">RF ağacını ayna simetrik çizdik ve dört yolun boyunu betikle eşitledik; şematik ve devre benzetimi kusursuzdu. EM'li kaskad ise faz dengesini 3.45° gösterdi. Tanı koşuları sorunu kavşak beslemelerinde buldu: besleme hattı kavşağa eksenden biraz kayık giriyordu ve bu, iki kola giden akımı hafifçe dengesizleştiriyordu.</span><span lang="en">We drew the RF tree mirror-symmetric and equalised the four path lengths by script; schematic and circuit simulation were flawless. The EM cascade, however, showed 3.45° of phase imbalance. Diagnostic runs located the problem at the junction feeds: the feed line entered the junction slightly off-axis, which unbalanced the current into the two arms.</span></p><h2><span lang="tr">Düzeltme</span><span lang="en">The fix</span></h2><p><span lang="tr">Beslemeleri eksen boyunca hizaladık, toprak via'larını aynaladık ve kolları yeniden boyladık. Faz dengesi 0.011°'ye, son kart geometrisinde 0.015°'ye indi; genlik dengesi 0.002 dB. Dört RF yolu arasındaki boy farkı 8 µm.</span><span lang="en">We aligned the feeds along the axis, mirrored the ground vias and re-sized the arms. Phase balance dropped to 0.011°, and 0.015° in the final board geometry; amplitude balance 0.002 dB. The length mismatch between the four RF paths is 8 µm.</span></p><p><span lang="tr">Bu hata fabrikadan dönen bir kartta ortaya çıksaydı bir revizyon ve birkaç hafta demekti. Benzetimde bulunduğu için iki günlük takvime sığdı: 30 izlenebilir gereksinim, 47 kayıtlı karar, ERC/DRC 0 ve tam üretim paketi.</span><span lang="en">Had this shown up on a board back from the fab, it would have meant a revision and several weeks. Found in simulation, it fit into a two-day schedule: 30 traced requirements, 47 recorded decisions, ERC/DRC 0 and a full production package.</span></p><p><span lang="tr">Değerler benzetimdir (Qucs-S kaskadı, openEMS).</span><span lang="en">Figures are simulation (Qucs-S cascade, openEMS).</span></p>
+<p><a class="more" href="../projeler/gas4.html"><span lang="tr">Proje sayfası</span><span lang="en">Project page</span>: <span lang="tr">GAS-4: aktif 1×4 GNSS bölücü</span><span lang="en">GAS-4: active 1×4 GNSS splitter</span> →</a></p></article></section>
+</main>
+<footer>
+ <div class="in">
+  <a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Rezona</a>
+  <span><a href="https://www.linkedin.com/company/rezonai/" target="_blank" rel="noopener">LinkedIn</a> · dorukyldn@gmail.com · Perfectly matched RF. · © 2026 Rezona</span>
+ </div>
+</footer>
+<script src="../js/site.js?v=4"></script>
+
+</body>
+</html>

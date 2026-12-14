@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RF hesap araçları · Rezona</title>
+<meta name="description" content="L-ağı eşleştirme, kaskad NF/kazanç/OIP3 bütçesi ve mikroşerit hat hesabı.">
+<link rel="icon" href="../img/favicon.png">
+<meta property="og:title" content="RF hesap araçları · Rezona">
+<meta property="og:description" content="L-ağı eşleştirme, kaskad NF/kazanç/OIP3 bütçesi ve mikroşerit hat hesabı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=4">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="7"/>
+  <g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6">
+   <circle cx="70" cy="50" r="22"/><circle cx="60" cy="50" r="32"/><line x1="5" y1="50" x2="92" y2="50"/>
+   <path d="M92 50A45 45 0 0 0 50 8"/><path d="M92 50A45 45 0 0 1 50 92"/>
+  </g>
+  <path d="M33 78V24h18a15 15 0 0 1 0 30H33M49 54l16 24" fill="none" stroke="#00a99d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="50" r="5" fill="#00a99d"/>
+ </symbol>
+</svg>
+<header>
+ <div class="in">
+  <a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Rezona</a>
+  <nav><a href="../index.html#hizmetler"><span lang="tr">Hizmetler</span><span lang="en">Services</span></a><a href="../index.html#portfoy"><span lang="tr">Portföy</span><span lang="en">Portfolio</span></a><a href="../araclar/index.html" aria-current=page><span lang="tr">Araçlar</span><span lang="en">Tools</span></a><a href="../blog/index.html"><span lang="tr">Blog</span><span lang="en">Blog</span></a><a href="../index.html#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a></nav>
+  <div class="lang" role="group" aria-label="Dil / Language">
+   <button id="l-tr" type="button" aria-pressed="true">TR</button>
+   <button id="l-en" type="button" aria-pressed="false">EN</button>
+  </div>
+ </div>
+</header>
+<main>
+<section class="band ph" style="padding-block:clamp(40px,5vw,64px)"><div class="in" style="grid-template-columns:1fr">
+<div><h1><span lang="tr">RF hesap araçları</span><span lang="en">RF calculators</span></h1>
+<p class="sub"><span lang="tr">Günlük tasarımda en sık açtığımız üç hesap, tarayıcıda. Sonuçlar ön tahmindir; son söz benzetimin.</span><span lang="en">The three calculations we open most often, in the browser. Results are first estimates; simulation has the final word.</span></p>
+<div class="btns" style="margin-top:22px"><a class="btn s" href="#eslestirme"><span lang="tr">L-ağı eşleştirme</span><span lang="en">L-network matching</span></a><a class="btn s" href="#kaskad"><span lang="tr">Kaskad bütçesi</span><span lang="en">Cascade budget</span></a><a class="btn s" href="#mikroserit"><span lang="tr">Mikroşerit hat</span><span lang="en">Microstrip line</span></a></div></div>
+</div></section>
+<section class="band"><div class="in">
+
+<div class="tool" id="eslestirme">
+ <h2><span lang="tr">L-ağı empedans eşleştirme</span><span lang="en">L-network impedance matching</span></h2>
+ <p class="lead"><span lang="tr">Yük empedansını Z0'a iki reaktif elemanla eşleştirir; iki çözümü de eleman değerleriyle verir.</span><span lang="en">Matches a load impedance to Z0 with two reactive elements and gives both solutions with component values.</span></p>
+ <div class="tsm"><div>
+  <div class="grid3">
+   <label><span>R<sub>L</sub> (Ω)</span><input id="m-r" type="number" value="12.5" step="any"></label>
+   <label><span>X<sub>L</sub> (Ω)</span><input id="m-x" type="number" value="-18" step="any"></label>
+   <label><span>Z<sub>0</sub> (Ω)</span><input id="m-z0" type="number" value="50" step="any"></label>
+   <label>f (MHz)<input id="m-f" type="number" value="2400" step="any"></label>
+  </div>
+  <div class="res" id="m-out"></div>
+  <p class="note2"><span lang="tr">Yöntem: Pozar, Microwave Engineering, 5.1. Kayıpsız ideal elemanlar; parazitikler dahil değil.</span><span lang="en">Method: Pozar, Microwave Engineering, 5.1. Lossless ideal elements; parasitics not included.</span></p>
+ </div>
+ <svg id="msm" viewBox="-110 -110 220 220" role="img" aria-label="Smith abağında yük noktası"><g id="msm-g" class="g"></g><circle r="100" fill="none" stroke="currentColor" stroke-width="2"/><circle id="msm-p" r="5" fill="#00a99d"/><circle r="3" fill="currentColor" opacity=".5"/></svg>
+ </div>
+</div>
+
+<div class="tool" id="kaskad">
+ <h2><span lang="tr">Kaskad kazanç, NF ve OIP3 bütçesi</span><span lang="en">Cascade gain, NF and OIP3 budget</span></h2>
+ <p class="lead"><span lang="tr">Kademeleri sırayla girin. Toplam NF Friis formülüyle, OIP3 kademe kazançlarına göre doğrusal toplamla hesaplanır.</span><span lang="en">Enter the stages in order. Total NF uses the Friis formula; OIP3 is combined linearly using the stage gains.</span></p>
+ <div class="scroll"><table class="cas"><thead><tr><th><span lang="tr">Kademe</span><span lang="en">Stage</span></th><th><span lang="tr">Kazanç (dB)</span><span lang="en">Gain (dB)</span></th><th>NF (dB)</th><th>OIP3 (dBm)</th><th></th></tr></thead><tbody id="c-body"></tbody></table></div>
+ <div class="btns"><button class="tbtn" id="c-add" type="button"><span lang="tr">+ Kademe ekle</span><span lang="en">+ Add stage</span></button><button class="tbtn" id="c-ex" type="button"><span lang="tr">Örnek alıcı zinciri</span><span lang="en">Example receive chain</span></button></div>
+ <div class="res" id="c-out" style="margin-top:18px"></div>
+ <p class="note2"><span lang="tr">Pasif kayıplı kademe için NF = kayıp, OIP3 boş bırakılabilir (çok yüksek kabul edilir).</span><span lang="en">For a lossy passive stage, NF = loss; OIP3 can be left blank (treated as very high).</span></p>
+</div>
+
+<div class="tool" id="mikroserit">
+ <h2><span lang="tr">Mikroşerit hat empedansı</span><span lang="en">Microstrip line impedance</span></h2>
+ <p class="lead"><span lang="tr">Hat genişliğinden Z0 ve εeff, ya da hedef Z0'dan genişlik. Çeyrek dalga uzunluğunu da verir.</span><span lang="en">Z0 and εeff from line width, or width from a target Z0. Also gives the quarter-wave length.</span></p>
+ <div class="grid3">
+  <label><span>ε<sub>r</sub></span><input id="s-er" type="number" value="3.66" step="any"></label>
+  <label>h (mm)<input id="s-h" type="number" value="0.254" step="any"></label>
+  <label>W (mm)<input id="s-w" type="number" value="0.55" step="any"></label>
+  <label>f (GHz)<input id="s-f" type="number" value="10" step="any"></label>
+  <label><span lang="tr">Hedef Z0 (Ω)</span><span lang="en">Target Z0 (Ω)</span><input id="s-z" type="number" value="50" step="any"></label>
+ </div>
+ <div class="res" id="s-out"></div>
+ <p class="note2"><span lang="tr">Hammerstad yaklaşımı, iletken kalınlığı ve dispersiyon ihmal; hata tipik olarak %1–2. GCPW ve kalın bakır için EM çözücü kullanın.</span><span lang="en">Hammerstad approximation, conductor thickness and dispersion neglected; typical error 1–2 %. Use an EM solver for GCPW and thick copper.</span></p>
+</div>
+
+</div></section>
+</main>
+<footer>
+ <div class="in">
+  <a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Rezona</a>
+  <span><a href="https://www.linkedin.com/company/rezonai/" target="_blank" rel="noopener">LinkedIn</a> · dorukyldn@gmail.com · Perfectly matched RF. · © 2026 Rezona</span>
+ </div>
+</footer>
+<script src="../js/site.js?v=4"></script>
+<script src="../js/araclar.js?v=4"></script>
+</body>
+</html>
